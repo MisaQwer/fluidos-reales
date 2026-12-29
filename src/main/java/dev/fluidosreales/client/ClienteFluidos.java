@@ -20,6 +20,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -140,11 +142,27 @@ public final class ClienteFluidos implements ClientModInitializer {
     private void verter(Player jugador, byte tipo) {
         Vec3 ojos = jugador.getEyePosition();
         Vec3 mira = jugador.getLookAngle();
+        // El chorro sale de la mano derecha y apunta hacia la mira, así no tapa la vista
+        double giro = Math.toRadians(jugador.getYRot());
+        Vec3 derecha = new Vec3(-Math.cos(giro), 0, -Math.sin(giro));
+        Vec3 boca = ojos.add(mira.scale(1.1)).add(derecha.scale(0.45)).add(0, -0.35, 0);
+
+        // Si hay un bloque en medio, el chorro nace antes de tocarlo
+        Vec3 hacia = boca.subtract(ojos);
+        double largo = hacia.length();
+        Vec3 paso = hacia.scale(1 / largo);
+        HitResult choque = nivel.clip(new ClipContext(ojos, ojos.add(paso.scale(largo + 0.6)),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, jugador));
+        if (choque.getType() != HitResult.Type.MISS) {
+            double sitio = Math.max(0, ojos.distanceTo(choque.getLocation()) - 0.6);
+            boca = ojos.add(paso.scale(Math.min(sitio, largo)));
+        }
+
         boolean esLava = tipo == Simulacion.LAVA;
-        double velocidad = esLava ? 0.25 : 0.4;
+        double velocidad = esLava ? 0.3 : 0.4;
         int porTick = esLava ? 5 : 8; // lo que cabe en el chorro sin apretarse
-        sim.emitir(tipo, ojos.x + mira.x * 1.3, ojos.y + mira.y * 1.3 - 0.35, ojos.z + mira.z * 1.3,
-                mira.x * velocidad, mira.y * velocidad, mira.z * velocidad, porTick, azar);
+        Vec3 v = ojos.add(mira.scale(6)).subtract(boca).normalize().scale(velocidad);
+        sim.emitir(tipo, boca.x, boca.y, boca.z, v.x, v.y, v.z, porTick, azar);
     }
 
     private void reiniciar() {
