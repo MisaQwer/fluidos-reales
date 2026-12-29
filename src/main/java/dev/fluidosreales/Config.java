@@ -14,12 +14,16 @@ public final class Config {
     public final boolean lavaRealista;
     public final int celdasPorTick;
     public final double evaporacion;
+    public final int maxParticulas;
+    public final boolean cubetasConParticulas;
 
     private Config(Properties p) {
-        aguaRealista = Boolean.parseBoolean(p.getProperty("aguaRealista", "true"));
-        lavaRealista = Boolean.parseBoolean(p.getProperty("lavaRealista", "true"));
+        aguaRealista = Boolean.parseBoolean(p.getProperty("aguaRealista", "false"));
+        lavaRealista = Boolean.parseBoolean(p.getProperty("lavaRealista", "false"));
         celdasPorTick = Math.max(16, (int) numero(p, "celdasPorTick", 128));
         evaporacion = Math.min(1.0, Math.max(0.0, numero(p, "evaporacion", 0.1)));
+        maxParticulas = Math.max(500, Math.min(12000, (int) numero(p, "maxParticulas", 3000)));
+        cubetasConParticulas = Boolean.parseBoolean(p.getProperty("cubetasConParticulas", "true"));
     }
 
     private static double numero(Properties p, String clave, double porDefecto) {
@@ -42,8 +46,13 @@ public final class Config {
             } else {
                 Files.writeString(archivo, """
                         # Fluidos Reales. Reinicia el juego despues de cambiar algo.
-                        aguaRealista=true
-                        lavaRealista=true
+                        # Particulas (agua y lava que salpican)
+                        cubetasConParticulas=true
+                        # Bajalo a 1500 si tienes tirones
+                        maxParticulas=3000
+                        # Modo por bloques: cambia el agua y la lava normales del mundo
+                        aguaRealista=false
+                        lavaRealista=false
                         # Bajalo a 64 si tienes tirones
                         celdasPorTick=128
                         # 0 = los charcos finos nunca se secan

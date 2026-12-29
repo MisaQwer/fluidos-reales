@@ -3,14 +3,18 @@
   "id": "fluidosreales",
   "version": "${version}",
   "name": "Fluidos Reales",
-  "description": "Agua y lava con volumen, gravedad y viscosidad.",
+  "description": "Agua y lava de particulas con superficie lisa.",
   "authors": ["Jhonatan"],
   "license": "All-Rights-Reserved",
   "environment": "*",
+  "entrypoints": {
+    "client": ["dev.fluidosreales.client.ClienteFluidos"]
+  },
   "mixins": ["fluidosreales.mixins.json"],
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.4",
-    "java": ">=25"
+    "java": ">=25",
+    "fabric-api": "*"
   }
 }
