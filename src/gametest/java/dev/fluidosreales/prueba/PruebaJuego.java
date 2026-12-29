@@ -43,6 +43,17 @@ public class PruebaJuego implements FabricClientGameTest {
             context.getInput().holdMouseFor(InputConstants.MOUSE_BUTTON_RIGHT, 30);
             context.waitTicks(10);
             context.takeScreenshot("4-cubeta");
+
+            // Pegado a una pared alta, el agua se queda de este lado
+            context.getInput().pressKey(SDLScancode.SDL_SCANCODE_J);
+            servidor.runCommand("clear @a");
+            servidor.runCommand("fill -3 -60 -5 3 -57 -5 minecraft:stone_bricks");
+            servidor.runCommand("tp @a 0 -60 -6 0 10");
+            context.waitTicks(20);
+            context.getInput().holdKeyFor(SDLScancode.SDL_SCANCODE_G, 40);
+            servidor.runCommand("tp @a 0 -57 -10 0 30");
+            context.waitTicks(30);
+            context.takeScreenshot("5-pared");
         }
     }
 }
