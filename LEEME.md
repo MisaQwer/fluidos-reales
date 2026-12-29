@@ -1,39 +1,58 @@
-# Fluidos Reales (Fabric, Minecraft Java 26.4.x)
+# Fluidos Reales 2.0 (Fabric, Minecraft Java 26.4.x)
 
-**Haz una copia de tu mundo antes, o pruébalo en un mundo nuevo creativo.**
+Agua y lava hechas de partículas, con superficie lisa: salpican, se asientan y
+chocan con los bloques. **Pruébalo primero en un mundo creativo nuevo.**
 
-## 1. Compilar el .jar (gratis, en GitHub)
-1. Crea un repositorio nuevo en github.com.
-2. Sube TODO el contenido de esta carpeta (Add file > Upload files).
-3. Comprueba que exista `.github/workflows/compilar.yml`. Si no subió, créalo con
-   Add file > Create new file, escribe esa ruta como nombre y pega su contenido.
-4. Pestaña **Actions** > ejecución "compilar" > descarga el artefacto **mod**.
-5. Dentro está `fluidos-reales-1.0.0.jar`.
+## Instalar
+Necesitas tres cosas:
+- Fabric Loader 0.20.1 o más nuevo para 26.4.1.
+- Fabric API 0.170.1+26.4.1 (en la carpeta `mods`).
+- `fluidos-reales-2.0.0.jar` (en la carpeta `mods`).
 
-Si la compilación sale en rojo, copia el error y pásamelo.
+Si ya usaste la versión 1.0, borra `config/fluidosreales.properties` y quita el
+.jar viejo.
 
-## 2. Instalar
-- Instala Fabric Loader 0.20.1 o más nuevo para 26.4.1.
-- Pon el .jar en la carpeta `mods`. No necesita Fabric API.
+## Controles
+| Acción | Control |
+|---|---|
+| Verter agua | mantén **G** |
+| Verter lava | mantén **H** |
+| Borrar todo | **J** |
+| Verter con cubeta | clic derecho con cubeta de agua o lava (no se vacía) |
+| Usar la cubeta normal | **agáchate** y haz clic derecho |
 
-## 3. Shader (aspecto)
-- Instala Sodium e Iris para 26.4.
-- Pon el zip del shader en `shaderpacks` sin descomprimir y actívalo en Video > Shaders.
-- Si se ve mal, cambia Graphics API a "Prefer OpenGL".
+Las teclas se cambian en Opciones > Controles.
+
+Ojo en supervivencia: para salvarte de una caída con la cubeta tienes que ir
+agachado, o poner `cubetasConParticulas=false`.
 
 ## Qué hace
-- El agua que viertes tiene volumen limitado: cae, busca los bordes y se nivela.
-- La lava es espesa: avanza poco a poco y forma montículos.
-- Mares, ríos y lagos (fuentes juntas) no se gastan.
-- Los charcos finísimos pueden secarse.
+- El agua cae, salpica, se nivela en recipientes y la puedes empujar al caminar.
+- La lava es espesa, brilla y avanza despacio.
+- Donde se tocan agua y lava, desaparecen con vapor.
+- Al caer en agua o lava del mundo, las partículas se absorben.
 
-## Cambios importantes frente a vanilla
-- Las fuentes infinitas de cubeta ya no funcionan igual.
-- Los manantiales y cascadas de una sola fuente se vacían cuando se actualizan.
-- Si abres un lago hacia una cueva o barranco, se inunda hasta que tapes la fuga.
-- El agua ya no arrastra antorchas ni redstone, y las granjas que dependan de eso fallarán.
-- No simula presión hacia arriba (vasos comunicantes).
+## Límites
+- Es solo visual: no se guarda, no quema, no riega, no mueve objetos ni activa
+  redstone, y en multijugador solo la ves tú.
+- Las gotas sueltas se evaporan y se borra lo que quede a más de 64 bloques.
+- Al llegar al máximo de partículas, desaparecen las más viejas.
+- La simulación usa el procesador, no la tarjeta gráfica.
 
 ## Configuración
-`config/fluidosreales.properties` (se crea solo). Con `aguaRealista=false` vuelve el agua normal.
-Si hay tirones, baja `celdasPorTick` a 64.
+`config/fluidosreales.properties` se crea solo. Reinicia el juego al cambiarlo.
+
+| Opción | Normal | Para qué sirve |
+|---|---|---|
+| `maxParticulas` | 3000 | Entre 500 y 12000. Bájalo a 1500 si hay tirones |
+| `cubetasConParticulas` | true | Con `false` las cubetas funcionan como siempre |
+| `aguaRealista` | false | Modo por bloques: cambia el agua del mundo |
+| `lavaRealista` | false | Lo mismo para la lava |
+| `celdasPorTick` | 128 | Solo modo por bloques. Bájalo a 64 si hay tirones |
+| `evaporacion` | 0.1 | Solo modo por bloques. 0 = no se secan |
+
+El modo por bloques viene apagado. Si lo enciendes, haz copia de tu mundo:
+cambia cómo funcionan las fuentes, cascadas y granjas con agua.
+
+## Compilarlo tú
+En GitHub, pestaña **Actions** > "compilar" > artefacto **mod**.
