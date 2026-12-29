@@ -27,3 +27,13 @@ java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
 }
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'fluidosreales-prueba'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
