@@ -20,6 +20,7 @@ public final class Simulacion {
     private static final double RADIO_CHOQUE = 0.08;
     private static final double MAX_PASO = 0.18;
     private static final int MAX_VECINOS = 40;
+    private static final double BOQUILLA = 0.3;
 
     public final int capacidad;
     public int n;
@@ -98,11 +99,34 @@ public final class Simulacion {
         cantidad = Math.min(cantidad, capacidad);
         int sobran = n + cantidad - capacidad;
         if (sobran > 0) quitarPrimeras(sobran);
+        double largo = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        double ux = 0, uy = -1, uz = 0;
+        if (largo > 1e-6) {
+            ux = dx / largo;
+            uy = dy / largo;
+            uz = dz / largo;
+        }
+        // Dos ejes perpendiculares al chorro
+        double ax = -uz, ay = 0, az = ux;
+        if (Math.abs(uy) > 0.9) {
+            ax = 0;
+            ay = uz;
+            az = -uy;
+        }
+        double m = Math.sqrt(ax * ax + ay * ay + az * az);
+        ax /= m;
+        ay /= m;
+        az /= m;
+        double bx = uy * az - uz * ay, by = uz * ax - ux * az, bz = ux * ay - uy * ax;
         for (int k = 0; k < cantidad; k++) {
-            double f = (double) k / cantidad;
-            x[n] = ox + dx * f + (azar.nextDouble() - 0.5) * 0.35;
-            y[n] = oy + dy * f + (azar.nextDouble() - 0.5) * 0.35;
-            z[n] = oz + dz * f + (azar.nextDouble() - 0.5) * 0.35;
+            // Repartidas por el chorro para que no nazcan apretadas
+            double f = (k + 0.5) / cantidad;
+            double radio = BOQUILLA * Math.sqrt((k % 5 + 0.5) / 5);
+            double giro = k * 2.399963;
+            double c = Math.cos(giro) * radio, q = Math.sin(giro) * radio;
+            x[n] = ox + dx * f + ax * c + bx * q + (azar.nextDouble() - 0.5) * 0.04;
+            y[n] = oy + dy * f + ay * c + by * q + (azar.nextDouble() - 0.5) * 0.04;
+            z[n] = oz + dz * f + az * c + bz * q + (azar.nextDouble() - 0.5) * 0.04;
             vx[n] = dx / SUBPASOS;
             vy[n] = dy / SUBPASOS;
             vz[n] = dz / SUBPASOS;

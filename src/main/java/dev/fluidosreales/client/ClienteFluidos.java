@@ -30,8 +30,6 @@ import net.fabricmc.fabric.api.event.player.UseItemCallback;
 
 /** Parte del juego: entrada, hilo de simulación y entrega de la malla al dibujo. */
 public final class ClienteFluidos implements ClientModInitializer {
-    private static final int POR_TICK = 14; // partículas que salen por tick
-
     private KeyMapping teclaAgua, teclaLava, teclaLimpiar;
     private final Random azar = new Random();
     private final ExecutorService hilo = Executors.newSingleThreadExecutor(r -> {
@@ -142,9 +140,11 @@ public final class ClienteFluidos implements ClientModInitializer {
     private void verter(Player jugador, byte tipo) {
         Vec3 ojos = jugador.getEyePosition();
         Vec3 mira = jugador.getLookAngle();
-        double velocidad = tipo == Simulacion.LAVA ? 0.22 : 0.36;
-        sim.emitir(tipo, ojos.x + mira.x * 0.9, ojos.y + mira.y * 0.9 - 0.25, ojos.z + mira.z * 0.9,
-                mira.x * velocidad, mira.y * velocidad, mira.z * velocidad, POR_TICK, azar);
+        boolean esLava = tipo == Simulacion.LAVA;
+        double velocidad = esLava ? 0.25 : 0.4;
+        int porTick = esLava ? 5 : 8; // lo que cabe en el chorro sin apretarse
+        sim.emitir(tipo, ojos.x + mira.x * 1.3, ojos.y + mira.y * 1.3 - 0.35, ojos.z + mira.z * 1.3,
+                mira.x * velocidad, mira.y * velocidad, mira.z * velocidad, porTick, azar);
     }
 
     private void reiniciar() {

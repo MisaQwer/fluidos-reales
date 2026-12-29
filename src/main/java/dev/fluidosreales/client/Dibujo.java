@@ -28,6 +28,7 @@ final class Dibujo {
         Vec3 camara = context.levelState().cameraRenderState.pos;
         // Entre un tick y otro la superficie sigue su velocidad
         float avance = Math.min(1.2f, (System.nanoTime() - r.nacido) / 50_000_000f);
+        float tiempo = (System.nanoTime() % 1_000_000_000_000L) / 1e9f;
         float cx = (float) (camara.x - r.ox), cy = (float) (camara.y - r.oy), cz = (float) (camara.z - r.oz);
 
         PoseStack pose = context.poseStack();
@@ -35,17 +36,18 @@ final class Dibujo {
         pose.translate(r.ox - camara.x, r.oy - camara.y, r.oz - camara.z);
         if (r.agua.nq > 0) {
             context.submitNodeCollector().submitCustomGeometry(pose, AGUA,
-                    (p, buffer) -> malla(p, buffer, r.agua, r.luzAgua, false, avance, cx, cy, cz));
+                    (p, buffer) -> malla(p, buffer, r.agua, r.luzAgua, false, avance, tiempo, cx, cy, cz));
         }
         if (r.lava.nq > 0) {
             context.submitNodeCollector().submitCustomGeometry(pose, LAVA,
-                    (p, buffer) -> malla(p, buffer, r.lava, null, true, avance, cx, cy, cz));
+                    (p, buffer) -> malla(p, buffer, r.lava, null, true, avance, tiempo, cx, cy, cz));
         }
         pose.popPose();
     }
 
     private static void malla(PoseStack.Pose pose, VertexConsumer buffer, Malla m, int[] luz, boolean lava,
-                              float avance, float cx, float cy, float cz) {
+                              float avance, float tiempo,
+                              float cx, float cy, float cz) {
         for (int q = 0; q < 4 * m.nq; q++) {
             int v = m.quad[q];
             float vx = m.vel[3 * v], vy = m.vel[3 * v + 1], vz = m.vel[3 * v + 2];
@@ -54,6 +56,17 @@ final class Dibujo {
             float z = m.pos[3 * v + 2] + vz * avance;
             float nx = m.nor[3 * v], ny = m.nor[3 * v + 1], nz = m.nor[3 * v + 2];
             float rapidez = (float) Math.sqrt(vx * vx + vy * vy + vz * vz);
+            // La textura corre despacio y el agua tiene pequeñas ondas
+            float corre = tiempo * (lava ? 0.12f : 0.35f);
+            if (!lava) {
+                float wx = (float) m.pos[3 * v], wz = (float) m.pos[3 * v + 2];
+                nx += 0.07f * (float) Math.sin(wx * 4.1f + wz * 1.7f + tiempo * 2.3f);
+                nz += 0.07f * (float) Math.sin(wz * 3.6f - wx * 1.3f + tiempo * 1.9f);
+                float largoNormal = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
+                nx /= largoNormal;
+                ny /= largoNormal;
+                nz /= largoNormal;
+            }
 
             int rojo, verde, azul, alfa, l;
             if (lava) {
@@ -95,7 +108,7 @@ final class Dibujo {
 
             buffer.addVertex(pose, x, y, z)
                     .setColor(rojo, verde, azul, alfa)
-                    .setUv(espejo(x + z * 0.3f + y * 0.2f), espejo(z + y * 0.8f))
+                    .setUv(espejo(x + z * 0.3f + y * 0.2f + corre), espejo(z + y * 0.8f + corre * 0.7f))
                     .setOverlay(OverlayTexture.NO_OVERLAY)
                     .setLight(l)
                     .setNormal(pose, nx, ny, nz);
