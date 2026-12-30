@@ -21,17 +21,10 @@ jobs:
       - name: ver
         run: |
           J=$(find . "$HOME/.gradle" -name 'minecraft-merged*26.4.1.jar' | head -1)
-          echo "MC=$J"
-          unzip -Z1 "$J" | grep -E '^assets/minecraft/shaders/(core|include)/'
-          for f in $(unzip -Z1 "$J" | grep -E '^assets/minecraft/shaders/(core/terrain|core/rendertype_translucent|include/)'); do
-            echo "=== $f"
-            unzip -p "$J" "$f"
-          done
-          echo "=== CLASES"
-          javap -p -classpath "$J" net.minecraft.client.renderer.block.FluidRenderer 'net.minecraft.client.renderer.block.FluidRenderer$Output' net.minecraft.client.resources.model.geometry.BakedQuad net.minecraft.client.renderer.block.FluidModel 'net.minecraft.client.renderer.block.FluidModel$Unbaked' net.minecraft.client.renderer.chunk.ChunkSectionLayer
-          echo "=== CODIGO"
-          javap -c -p -classpath "$J" net.minecraft.client.renderer.block.FluidRenderer
-          echo "=== SALIDA"
-          for c in $(unzip -Z1 "$J" | grep -E '^net/minecraft/client/renderer/chunk/SectionCompiler.*class$' | sed 's/\.class$//'); do
-            javap -c -p -classpath "$J" "${c//\//.}" | grep -n -B3 -A30 -E 'void put\(|addVertex' | head -150
+          unzip -Z1 "$J" | grep -E '^net/minecraft/client/renderer/chunk/|Terrain|SectionMesh|QuadInstance'
+          echo "=== COMPILADOR"
+          javap -c -p -classpath "$J" net.minecraft.client.renderer.chunk.SectionCompiler | grep -E 'lambda|invoke(virtual|interface|static|dynamic|special).*(Fluid|put|BufferBuilder|VertexConsumer|QuadInstance|Terrain|Quad|Builder)'
+          for c in $(unzip -Z1 "$J" | grep -E '(Terrain[A-Za-z]*(Builder|Writer|Vertex|Buffer)[A-Za-z]*|QuadInstance[A-Za-z]*)\.class$' | sed 's/\.class$//'); do
+            echo "=== $c"
+            javap -c -p -classpath "$J" "${c//\//.}" | head -400
           done
