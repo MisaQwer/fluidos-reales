@@ -136,6 +136,20 @@ public final class Simulacion {
         }
     }
 
+    /** Una gota suelta (salpicaduras). Si no hay sitio no sale: no borra lo vertido. */
+    public void gota(byte t, double gx, double gy, double gz, double dx, double dy, double dz) {
+        if (n >= capacidad) return;
+        x[n] = gx;
+        y[n] = gy;
+        z[n] = gz;
+        vx[n] = dx / SUBPASOS;
+        vy[n] = dy / SUBPASOS;
+        vz[n] = dz / SUBPASOS;
+        tipo[n] = t;
+        quieta[n] = 0;
+        n++;
+    }
+
     private void quitarPrimeras(int k) {
         System.arraycopy(x, k, x, 0, n - k);
         System.arraycopy(y, k, y, 0, n - k);

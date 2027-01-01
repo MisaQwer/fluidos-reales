@@ -16,6 +16,8 @@ public final class Config {
     public final double evaporacion;
     public final int maxParticulas;
     public final boolean cubetasConParticulas;
+    public final boolean aspectoMundo;
+    public final boolean salpicaduras;
 
     private Config(Properties p) {
         aguaRealista = Boolean.parseBoolean(p.getProperty("aguaRealista", "false"));
@@ -24,6 +26,8 @@ public final class Config {
         evaporacion = Math.min(1.0, Math.max(0.0, numero(p, "evaporacion", 0.1)));
         maxParticulas = Math.max(500, Math.min(12000, (int) numero(p, "maxParticulas", 3000)));
         cubetasConParticulas = Boolean.parseBoolean(p.getProperty("cubetasConParticulas", "true"));
+        aspectoMundo = Boolean.parseBoolean(p.getProperty("aspectoMundo", "true"));
+        salpicaduras = Boolean.parseBoolean(p.getProperty("salpicaduras", "true"));
     }
 
     private static double numero(Properties p, String clave, double porDefecto) {
@@ -48,6 +52,10 @@ public final class Config {
                         # Fluidos Reales. Reinicia el juego despues de cambiar algo.
                         # Particulas (agua y lava que salpican)
                         cubetasConParticulas=true
+                        # Todo el agua y la lava del mundo con olas y brillo
+                        aspectoMundo=true
+                        # Gotas en las cascadas y al caer al agua
+                        salpicaduras=true
                         # Bajalo a 1500 si tienes tirones
                         maxParticulas=3000
                         # Modo por bloques: cambia el agua y la lava normales del mundo
