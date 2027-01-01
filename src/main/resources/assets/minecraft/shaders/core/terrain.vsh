@@ -37,9 +37,8 @@ const float FR_TAU = 6.2831853;
 
 // Ciclos enteros por dia y por 64 bloques: no hay saltos al repetirse
 float frOla(vec2 p, float t) {
-    return 0.5 * sin(FR_TAU * ((13.0 * p.x + 5.0 * p.y) / 64.0 + 520.0 * t))
-         + 0.3 * sin(FR_TAU * ((17.0 * p.y - 7.0 * p.x) / 64.0 + 700.0 * t))
-         + 0.2 * sin(FR_TAU * (23.0 * (p.x + p.y) / 64.0 - 900.0 * t));
+    return 0.6 * sin(FR_TAU * ((13.0 * p.x + 5.0 * p.y) / 64.0 + 520.0 * t))
+         + 0.4 * sin(FR_TAU * ((17.0 * p.y - 7.0 * p.x) / 64.0 + 700.0 * t));
 }
 
 vec3 unpackPosition(int packed) {

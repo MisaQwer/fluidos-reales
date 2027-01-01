@@ -3,7 +3,7 @@
   "id": "fluidosreales",
   "version": "${version}",
   "name": "Fluidos Reales",
-  "description": "Agua y lava de particulas con superficie lisa.",
+  "description": "Agua y lava realistas: olas en todo el mundo y particulas.",
   "authors": ["Jhonatan"],
   "license": "All-Rights-Reserved",
   "environment": "*",

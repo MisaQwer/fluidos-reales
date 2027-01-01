@@ -1,16 +1,20 @@
-# Fluidos Reales 2.0 (Fabric, Minecraft Java 26.4.x)
+# Fluidos Reales 2.1 (Fabric, Minecraft Java 26.4.x)
 
-Agua y lava hechas de partículas, con superficie lisa: salpican, se asientan y
-chocan con los bloques. **Pruébalo primero en un mundo creativo nuevo.**
+Toda el agua y la lava del mundo con olas y brillo, y además agua y lava de
+partículas que salpican, se asientan y chocan con los bloques.
+**Pruébalo primero en un mundo creativo nuevo.**
 
 ## Instalar
 Necesitas tres cosas:
 - Fabric Loader 0.20.1 o más nuevo para 26.4.1.
 - Fabric API 0.170.1+26.4.1 (en la carpeta `mods`).
-- `fluidos-reales-2.0.0.jar` (en la carpeta `mods`).
+- `fluidos-reales-2.1.0.jar` (en la carpeta `mods`).
 
-Si ya usaste la versión 1.0, borra `config/fluidosreales.properties` y quita el
-.jar viejo.
+Quita el .jar de la versión anterior. Si usaste la 1.0, borra también
+`config/fluidosreales.properties`.
+
+**Sin Sodium ni Iris:** dibujan los bloques a su manera, así que con ellos el agua
+del mundo se ve normal (las partículas sí funcionan).
 
 ## Controles
 | Acción | Control |
@@ -26,7 +30,12 @@ Las teclas se cambian en Opciones > Controles.
 Ojo en supervivencia: para salvarte de una caída con la cubeta tienes que ir
 agachado, o poner `cubetasConParticulas=false`.
 
-## Qué hace
+## Agua y lava del mundo
+- Mares, ríos, lagos y lava tienen olas, reflejos y color como los de las partículas.
+- Las cascadas y lavafalls cercanas sueltan gotas al caer.
+- Cuando tú, un animal o un objeto caen al agua, salpica.
+
+## Agua y lava que viertes
 - El agua cae, salpica, se nivela en recipientes y la puedes empujar al caminar.
 - La lava es espesa, brilla y avanza despacio.
 - Donde se tocan agua y lava, desaparecen con vapor.
@@ -46,6 +55,8 @@ agachado, o poner `cubetasConParticulas=false`.
 |---|---|---|
 | `maxParticulas` | 3000 | Entre 500 y 12000. Bájalo a 1500 si hay tirones |
 | `cubetasConParticulas` | true | Con `false` las cubetas funcionan como siempre |
+| `aspectoMundo` | true | Con `false` el agua y la lava del mundo se ven como siempre |
+| `salpicaduras` | true | Gotas en cascadas y chapuzones |
 | `aguaRealista` | false | Modo por bloques: cambia el agua del mundo |
 | `lavaRealista` | false | Lo mismo para la lava |
 | `celdasPorTick` | 128 | Solo modo por bloques. Bájalo a 64 si hay tirones |
