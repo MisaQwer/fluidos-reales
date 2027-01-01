@@ -73,6 +73,8 @@ vec4 frAgua(vec3 tinte) {
     float claro = clamp(0.8 * fresnel + brillo + espuma, 0.0, 1.0);
     vec3 rgb = mix(tinte * vec3(0.9, 1.0, 1.08) * fondo, blanco, claro);
     float alfa = clamp(0.78 + 0.18 * fresnel + 0.35 * brillo + 0.35 * espuma, 0.0, 0.96);
+    // Desde abajo se tiene que poder ver hacia fuera
+    if (abs(cara.y) > 0.6 && cara.y < 0.0) alfa *= 0.6;
     return vec4(rgb, alfa);
 }
 
