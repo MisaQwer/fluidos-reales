@@ -57,21 +57,22 @@ vec4 frAgua(vec3 tinte) {
         n = normalize(vec3(-g.x, 1.0, -g.y)) * (cara.y < 0.0 ? -1.0 : 1.0);
     } else {
         // Cascadas y orillas: hilos que bajan
-        float hilo = sin(FR_TAU * (45.0 * (frMundo.x + frMundo.z) / 64.0))
-                   * sin(FR_TAU * (19.0 * (frMundo.x - frMundo.z) / 64.0));
-        float baja = sin(FR_TAU * (24.0 * frMundo.y / 64.0 + 2400.0 * GameTime) + 3.0 * hilo);
-        espuma = 0.45 * smoothstep(0.55, 1.0, baja);
+        float u = frMundo.x + frMundo.z;
+        float columnas = sin(FR_TAU * 37.0 * u / 64.0) + sin(FR_TAU * 59.0 * u / 64.0 + 1.7);
+        float baja = 0.5 + 0.5 * sin(FR_TAU * (20.0 * frMundo.y / 64.0 + 2000.0 * GameTime)
+                                     + 2.5 * sin(FR_TAU * 23.0 * u / 64.0));
+        espuma = (0.12 + 0.4 * smoothstep(0.3, 1.7, columnas)) * baja;
     }
     float frente = clamp(dot(n, ojo), 0.0, 1.0);
     float fresnel = pow(1.0 - frente, 3.0);
     vec3 medio = normalize(ojo + vec3(0.35, 0.85, 0.4));
-    float brillo = pow(max(dot(n, medio), 0.0), 48.0);
+    float brillo = 0.8 * pow(max(dot(n, medio), 0.0), 48.0);
     float fondo = 0.93 + 0.07 * sin(FR_TAU * (9.0 * frMundo.x / 64.0 + 200.0 * GameTime))
                             * sin(FR_TAU * (11.0 * frMundo.z / 64.0 - 260.0 * GameTime));
     vec3 blanco = vec3(0.88, 0.94, 1.0) * frLuz;
     float claro = clamp(0.8 * fresnel + brillo + espuma, 0.0, 1.0);
-    vec3 rgb = mix(tinte * fondo, blanco, claro);
-    float alfa = clamp(0.64 + 0.30 * fresnel + 0.35 * brillo + 0.35 * espuma, 0.0, 0.96);
+    vec3 rgb = mix(tinte * vec3(0.9, 1.0, 1.08) * fondo, blanco, claro);
+    float alfa = clamp(0.78 + 0.18 * fresnel + 0.35 * brillo + 0.35 * espuma, 0.0, 0.96);
     return vec4(rgb, alfa);
 }
 
