@@ -54,6 +54,34 @@ public class PruebaJuego implements FabricClientGameTest {
             servidor.runCommand("tp @a 0 -57 -10 0 30");
             context.waitTicks(30);
             context.takeScreenshot("5-pared");
+
+            // Agua y lava del mundo: lago, cascada y laguna de lava
+            context.getInput().pressKey(SDLScancode.SDL_SCANCODE_J);
+            servidor.runCommand("fill 100 -60 -12 100 -57 -12 minecraft:stone_bricks");
+            servidor.runCommand("fill 86 -60 -12 86 -57 -12 minecraft:stone_bricks");
+            servidor.runCommand("tp @a 100.5 -56 -11.5 0 25");
+            mundo.getConnection().waitForChunksRender();
+            servidor.runCommand("fill 90 -62 -8 110 -61 8 minecraft:water");
+            servidor.runCommand("fill 84 -61 -8 88 -61 4 minecraft:lava");
+            servidor.runCommand("fill 97 -61 9 103 -56 9 minecraft:stone_bricks");
+            servidor.runCommand("setblock 100 -55 9 minecraft:water");
+            context.waitTicks(140);
+            mundo.getConnection().waitForChunksRender();
+            context.takeScreenshot("6-lago");
+            context.waitTicks(13);
+            context.takeScreenshot("7-lago-despues");
+
+            // Algo pesado cae al agua
+            servidor.runCommand("summon minecraft:cow 100 -50 -3 {NoAI:1b}");
+            context.waitTicks(20);
+            context.takeScreenshot("8-chapuzon");
+            context.waitTicks(5);
+            context.takeScreenshot("9-chapuzon");
+
+            servidor.runCommand("tp @a 86.5 -56 -11.5 0 35");
+            context.waitTicks(30);
+            mundo.getConnection().waitForChunksRender();
+            context.takeScreenshot("a-lava-mundo");
         }
     }
 }
