@@ -13,8 +13,9 @@ Necesitas tres cosas:
 Quita el .jar de la versión anterior. Si usaste la 1.0, borra también
 `config/fluidosreales.properties`.
 
-**Sin Sodium ni Iris:** dibujan los bloques a su manera, así que con ellos el agua
-del mundo se ve normal (las partículas sí funcionan).
+**Sin Sodium ni Iris:** dibujan los bloques con su propio sistema, así que con
+ellos no se verá el aspecto nuevo del agua del mundo. No he probado el mod junto
+a ellos.
 
 ## Controles
 | Acción | Control |
