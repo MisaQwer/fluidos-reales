@@ -72,7 +72,7 @@ public class PruebaJuego implements FabricClientGameTest {
             context.takeScreenshot("7-lago-despues");
 
             // Algo pesado cae al agua
-            servidor.runCommand("summon minecraft:cow 100 -50 -3 {NoAI:1b}");
+            servidor.runCommand("summon minecraft:cow 100 -50 -3");
             context.waitTicks(20);
             context.takeScreenshot("8-chapuzon");
             context.waitTicks(5);
@@ -82,6 +82,18 @@ public class PruebaJuego implements FabricClientGameTest {
             context.waitTicks(30);
             mundo.getConnection().waitForChunksRender();
             context.takeScreenshot("a-lava-mundo");
+
+            // De cerca: el pie de la cascada con sus gotas
+            servidor.runCommand("fill 103 -62 3 103 -59 3 minecraft:stone_bricks");
+            servidor.runCommand("tp @a 103.5 -58 3.5 35 28");
+            context.waitTicks(60);
+            mundo.getConnection().waitForChunksRender();
+            context.takeScreenshot("b-cascada-cerca");
+
+            // La superficie vista desde abajo
+            servidor.runCommand("tp @a 100.5 -62 -2.5 0 -35");
+            context.waitTicks(20);
+            context.takeScreenshot("c-bajo-el-agua");
         }
     }
 }
