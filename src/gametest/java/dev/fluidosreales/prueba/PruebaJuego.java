@@ -90,9 +90,10 @@ public class PruebaJuego implements FabricClientGameTest {
             mundo.getConnection().waitForChunksRender();
             context.takeScreenshot("b-cascada-cerca");
 
-            // La superficie vista desde abajo
+            // La superficie vista desde abajo (sin la vaca en medio)
+            servidor.runCommand("kill @e[type=minecraft:cow]");
             servidor.runCommand("tp @a 100.5 -62 -2.5 0 -35");
-            context.waitTicks(20);
+            context.waitTicks(80);
             context.takeScreenshot("c-bajo-el-agua");
         }
     }
