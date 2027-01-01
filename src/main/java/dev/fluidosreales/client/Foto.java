@@ -48,7 +48,10 @@ final class Foto implements Terreno {
         if (!level.isLoaded(pos)) return LLENO;
         BlockState estado = level.getBlockState(pos);
         Block bloque = estado.getBlock();
-        if (bloque == Blocks.WATER || bloque == Blocks.LAVA) return AGUA_DEL_MUNDO;
+        if (bloque == Blocks.WATER || bloque == Blocks.LAVA) {
+            // Las gotas atraviesan las cascadas; el resto del agua las absorbe
+            return Salpicaduras.cayendo(estado.getFluidState()) ? LIBRE : AGUA_DEL_MUNDO;
+        }
         if (estado.isAir()) return LIBRE;
         VoxelShape forma = estado.getCollisionShape(level, pos);
         if (forma.isEmpty()) return LIBRE;

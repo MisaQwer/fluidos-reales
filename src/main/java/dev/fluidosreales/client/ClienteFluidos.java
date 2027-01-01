@@ -34,6 +34,7 @@ import net.fabricmc.fabric.api.event.player.UseItemCallback;
 public final class ClienteFluidos implements ClientModInitializer {
     private KeyMapping teclaAgua, teclaLava, teclaLimpiar;
     private final Random azar = new Random();
+    private final Salpicaduras salpicaduras = new Salpicaduras();
     private final ExecutorService hilo = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "Fluidos Reales");
         t.setDaemon(true);
@@ -101,6 +102,7 @@ public final class ClienteFluidos implements ClientModInitializer {
         if (teclaLava.isDown() || cubetaLava > 0) verter(jugador, Simulacion.LAVA);
         cubetaAgua--;
         cubetaLava--;
+        if (Config.get().salpicaduras) salpicaduras.tick(nivel, jugador, sim, azar);
 
         sim.quitarLejos(jugador.getX(), jugador.getY(), jugador.getZ(), 64);
         if (sim.n == 0) {
@@ -169,6 +171,7 @@ public final class ClienteFluidos implements ClientModInitializer {
         if (pendiente != null) pendiente.cancel(false);
         pendiente = null;
         sim = null; // una simulación nueva: el hilo viejo puede terminar con la suya
+        salpicaduras.reiniciar();
         actual = null;
     }
 }
