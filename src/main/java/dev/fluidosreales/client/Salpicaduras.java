@@ -12,7 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.FluidState;
 
 /** Gotas de partículas al pie de las cascadas y cuando algo cae al agua. */
@@ -37,7 +37,7 @@ final class Salpicaduras {
     }
 
     static boolean cayendo(FluidState f) {
-        return !f.isEmpty() && !f.isSource() && f.getValue(FlowingFluid.FALLING);
+        return !f.isEmpty() && !f.isSource() && f.getValue(BlockStateProperties.FALLING);
     }
 
     void tick(ClientLevel nivel, Player jugador, Simulacion sim, Random azar) {
